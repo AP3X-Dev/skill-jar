@@ -1,0 +1,13 @@
+{
+  "name": "skill-jar-collaboration",
+  "description": "The jar's collaboration-category skills.",
+  "version": "1.2.0",
+  "author": {
+    "name": "AP3X"
+  },
+  "skills": [
+    "./pr-shepherd",
+    "./repo-hygiene-watch",
+    "./team-change-flow"
+  ]
+}

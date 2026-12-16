@@ -69,6 +69,9 @@ NOT to use, so overlapping skills stay disambiguated.
 | Pin an API contract (retries/versioning/errors) | [api-design](../systems-design/api-design/SKILL.md) | design-system, data-store-selection |
 | Choose the data layer from access patterns | [data-store-selection](../systems-design/data-store-selection/SKILL.md) | design-system, api-design |
 | Gate a service for launch (SLOs/runbooks/drills) | [production-readiness](../systems-design/production-readiness/SKILL.md) | design-system (it designs) |
+| Ship one change into a repo others work in | [team-change-flow](../collaboration/team-change-flow/SKILL.md) | pr-shepherd (PR already open), review-panel (reviewing a diff) |
+| Get a queue of open PRs unstuck | [pr-shepherd](../collaboration/pr-shepherd/SKILL.md) | sprint-ticket-runner (your own tickets), review-panel (one diff) |
+| Clean up branches, stale PRs, or repo settings | [repo-hygiene-watch](../collaboration/repo-hygiene-watch/SKILL.md) | dead-code-reaper (code), arch-drift-watch (architecture) |
 
 The four well-modelled overlap clusters (copy this discipline when adding
 skills): **defect triad** diagnose-loop ↔ bug-pipeline ↔ optimization-loop;
@@ -191,6 +194,12 @@ launch gate consumes (instrument first, then gate). [plan-prune](../development/
 keeps the planning surface canonical *before* [sprint-ticket-runner](../development/sprint-ticket-runner/SKILL.md)
 executes it.
 
+**Local commit → team merge.** The collaboration category picks up where the
+loops above stop. [team-change-flow](../collaboration/team-change-flow/SKILL.md)
+opens the PR, [pr-shepherd](../collaboration/pr-shepherd/SKILL.md) moves it to
+merge-ready, a human merges, and [repo-hygiene-watch](../collaboration/repo-hygiene-watch/SKILL.md)
+finds what was left behind.
+
 ## 3. Autonomy ladder and the human gate
 
 Skills declare one of four autonomy postures. The rule: **compute-spending
@@ -202,7 +211,7 @@ any irreversible external action (deploys, publishes, emails). See
 | Posture | Meaning | Example skills |
 |---|---|---|
 | detection-only | reads + reports, writes no code | handoff-recovery, subsystem-explanation, visual-parity-proof, runtime-path-forensics, change-impact-proof, decision-evidence-ledger (unless an exact ledger write is requested), verification-evidence-plan, arch-drift-watch (L1), improve-architecture (explore), production-readiness, data-store-selection |
-| offers-launch | builds + dry-runs one cycle, then asks before running | bug-pipeline, dead-code-reaper, simplify-loop, optimization-loop, auto-research, test-backfill-loop, loop-engineer, sprint-ticket-runner |
+| offers-launch | builds + dry-runs one cycle, then asks before running | bug-pipeline, dead-code-reaper, simplify-loop, optimization-loop, auto-research, test-backfill-loop, loop-engineer, sprint-ticket-runner, pr-shepherd, repo-hygiene-watch (cleanup approved separately), team-change-flow (pushes only when asked to ship) |
 | fully-autonomous (gated) | runs the whole pipeline, but behind hard phase gates, a 50-cycle cap, maker≠checker, and no irreversible actions | autonomous-advisor |
 
 `offers-launch` skills MUST present the plan/baseline and wait for a human yes;
@@ -268,6 +277,9 @@ own or needs none).
 | greenfield-architecture | sd | requirements + a domain/data model; an empty repo | guardrail-forge (bootstrap repo), architecture-decision-loop, design-system | NOT established-repo discovery (guardrail-forge); NOT a refactor (improve-architecture) | — (uses design-system + decision-loop roles) |
 | design-system | sd | — | api-design, data-store-selection, production-readiness, design-panel, clean-room | NOT one feature; NOT launch gating | `system-intake-analyst`, `system-topology-designer`, `system-topology-skeptic` |
 | production-readiness | sd | design-system | diagnose-loop, optimization-loop | NOT designing the system; NOT live-incident root cause | `readiness-slo-operator`, `readiness-runbook-writer`, `readiness-launch-reviewer` |
+| team-change-flow | collab | a change to ship in a shared repo | pr-shepherd | NOT an open PR; NOT cleanup; NOT merging | — |
+| pr-shepherd | collab | one or more open PRs | repo-hygiene-watch, review-panel (deep review) | NOT opening PRs; NOT merging; NOT closing stale PRs | — |
+| repo-hygiene-watch | collab | a GitHub repo with `gh` access | pr-shepherd (active PRs) | NOT first-push prep; NOT dead code; NOT unapproved deletion | — (bundled read-only script) |
 
 **Verification note.** No skill is another skill's verifier — verification is
 *intra-skill* (each skill's own maker≠checker agent roles), never inter-skill.
@@ -295,6 +307,8 @@ cross-file (jar-audit findings ≠ bug-pipeline defects ≠ forge results).
 | `DEAD_CODE_LEDGER.md` | dead-code-reaper | reaper, validator | proven-dead clusters (runtime) |
 | `SIMPLIFICATION_LEDGER.md` | simplify-loop | collapser, validator | proven single-use collapse candidates (runtime) |
 | `COVERAGE_TARGETS.md` | test-backfill-loop | writer, verifier | chosen coverage targets (runtime) |
+| `PR_QUEUE.md` | pr-shepherd | later cycles | one row per open PR: state, whose move, last reminder (runtime) |
+| `REPO_HYGIENE.md`, `REPO_HYGIENE_BASELINE.json` | repo-hygiene-watch | later cycles, the user | new hygiene findings, and the ones the user has accepted (runtime) |
 | `sprint/` | sprint-ticket-runner | restarts | board, tickets, parallelism map, handoff (runtime) |
 
 ## 7. Core / self-improvement substrate
