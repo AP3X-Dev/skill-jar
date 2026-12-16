@@ -2,6 +2,42 @@
   "_generated": "by scripts/gen-index.py -- do not edit by hand; the audit gate fails if this file is stale",
   "skills": [
     {
+      "name": "pr-shepherd",
+      "category": "collaboration",
+      "description": "Loop that moves a queue of open pull requests toward merge-ready. Each cycle works out whose move each PR is, does only the moves that are yours, and leaves a per-PR record so the next cycle neither repeats work nor nags. Use when asked to go through open PRs, clear or babysit the PR queue, get PRs unstuck, fix a stacked PR after its parent merged, or run recurring PR follow-up. NOT for opening a new PR (use team-change-flow), a deep review of one diff (use review-panel), closing stale PRs or deleting branches (use repo-hygiene-watch), or merging, which stays with a human.",
+      "path": "collaboration/pr-shepherd/SKILL.md",
+      "tags": [
+        "collaboration",
+        "github",
+        "loop"
+      ],
+      "core": false
+    },
+    {
+      "name": "repo-hygiene-watch",
+      "category": "collaboration",
+      "description": "Read-first loop that keeps a GitHub repo tidy: dead branches, stale PRs, and drifted settings such as branch protection, required checks, and secret scanning. Proves each branch is safe before proposing deletion, separates abandoned PRs from ones waiting on you, and reports only what is new since the last accepted baseline. Use when asked to clean up GitHub, delete old branches, close stale PRs, lock down main, audit repo settings, or run a recurring repo check. NOT for preparing a local repo's first push, moving active PRs forward (use pr-shepherd), or dead code inside the codebase (use dead-code-reaper).",
+      "path": "collaboration/repo-hygiene-watch/SKILL.md",
+      "tags": [
+        "collaboration",
+        "github",
+        "loop"
+      ],
+      "core": false
+    },
+    {
+      "name": "team-change-flow",
+      "category": "collaboration",
+      "description": "Use when starting or shipping a change in a repository other people also work in: before creating a branch, opening a PR, or answering 'fix this and put it up for review', 'ship this', or 'open a PR'. Finds teammates' overlapping work, the base branch the team really merges into, the PR template, and the code owners before any code is pushed. NOT for getting already-open PRs unstuck (use pr-shepherd), cleaning up branches or repo settings (use repo-hygiene-watch), or reviewing a diff (use review-panel).",
+      "path": "collaboration/team-change-flow/SKILL.md",
+      "tags": [
+        "collaboration",
+        "github",
+        "pull-request"
+      ],
+      "core": false
+    },
+    {
       "name": "add-to-jar",
       "category": "development",
       "description": "Use when adding, importing, or reconciling a Codex skill inside this skill jar, including when a user drops a SKILL.md folder into development/ or systems-design/ and expects generated indexes, plugin manifests, Skill Forge tracker, and hook evidence state to include it.",

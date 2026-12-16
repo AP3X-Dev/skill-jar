@@ -20,6 +20,7 @@ coding agents without giving up verification, state, or human control.
 |---|---|---|
 | Is buggy | [**bug-pipeline**](development/bug-pipeline/SKILL.md) | Runs a Hunter -> Fixer -> Validator repair loop over evidence-backed defects. |
 | Is messy after feature work | [**optimization-loop**](development/optimization-loop/SKILL.md) | Audits the codebase, builds a measurable backlog, and runs gated improvement cycles. |
+| Has open PRs that keep stalling | [**pr-shepherd**](collaboration/pr-shepherd/SKILL.md) | Works out whose move each PR is, makes yours, and leaves the merge to you. |
 | Needs its own recurring agent workflow | [**loop-engineer**](development/loop-engineer/SKILL.md) | Scaffolds the state files, role agents, gates, and driver prompts for a safe loop. |
 | Needs a new skill added to this jar | [**add-to-jar**](development/add-to-jar/SKILL.md) | Adds exactly one dropped/imported skill, regenerates jar metadata, queues Skill Forge, and gates with audit. |
 | Needs proof of which runtime path handled one operation | [**runtime-path-forensics**](development/runtime-path-forensics/SKILL.md) | Reconstructs event-time instance, artifact, attempt, correlation, clock, and effect evidence without promoting control-plane state or missing logs. |
@@ -85,6 +86,7 @@ Skills are grouped into **categories**, and each category installs as its own Cl
 /plugin marketplace add AP3X-Dev/skill-jar
 /plugin install skill-jar-development@skill-jar      # the development category
 /plugin install skill-jar-systems-design@skill-jar   # the systems-design category
+/plugin install skill-jar-collaboration@skill-jar    # the collaboration category
 # /plugin install skill-jar-marketing@skill-jar     # (coming soon)
 ```
 
@@ -164,7 +166,15 @@ the generated index, Skill Forge, and the repo's hook evidence flow.
 | [**architecture-decision-loop**](systems-design/architecture-decision-loop/SKILL.md) | One **load-bearing architecture question** at a time: frame → research (explicit constraints before docs before opinion) → at least two *genuinely different* shapes → criteria-first tradeoff matrix → fresh **adversarial skeptic** whose `blocked` findings veto acceptance → explicit human choice → ADR with rejected alternatives and revisit triggers → optional MemBerry index → Guardrail *candidates* only for deterministic consequences. Supersede, never rewrite, when direction changes. |
 | [**production-readiness**](systems-design/production-readiness/SKILL.md) | The **launch gate**: SLOs + error-budget policy, golden-signal dashboards and symptom-based alerts (bounded cardinality, no PII labels), correct liveness/readiness/startup probes, **runbooks for the five standard failures**, canary + tested rollback, incident roles with safest-reversible-mitigation-first, blameless postmortems, cost as a first-class property. No launch without dashboard URLs, alert routes, a rollback command, and **one executed failure drill**. |
 
-*Thirty-one skills and counting — the jar fills up over time.*
+### collaboration
+
+| Skill | What it does |
+|-------|--------------|
+| [**team-change-flow**](collaboration/team-change-flow/SKILL.md) | Ships one change into a repo other people work in: checks every open PR for overlapping work, targets the branch the team really merges into, fills in the PR template, requests the code owners, then stops before merge. |
+| [**pr-shepherd**](collaboration/pr-shepherd/SKILL.md) | A loop over the open PR queue. Classifies each PR by whose move it is, fixes conflicts, failing checks, stacked PRs, and review comments on your own PRs, and records state so later cycles neither repeat work nor nag. Never merges or pushes to a teammate's branch. |
+| [**repo-hygiene-watch**](collaboration/repo-hygiene-watch/SKILL.md) | A read-first loop over branches, stale PRs, and repo settings. A bundled read-only script sorts branches into keep / safe / ask, including squash merges and commits pushed after a merge. Cleanup is approved separately and logged with an undo for every change. |
+
+*Forty-one skills and counting — the jar fills up over time.*
 
 ## For agents
 
